@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>Claudio</title>
+</head>
+<body>
+<h1>Claudio</h1>
+<p>placeholder · Phase 6 will replace this with the PWA.</p>
+<pre id="now"></pre>
+<script>
+fetch('/api/now').then(r => r.json()).then(j => {
+  document.getElementById('now').textContent = JSON.stringify(j, null, 2);
+});
+</script>
+</body>
+</html>

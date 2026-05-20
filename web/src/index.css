@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 251 247 236;
+    --surface: 244 238 216;
+    --edge: 26 26 26;
+    --ink: 26 26 26;
+    --muted: 107 107 107;
+    --primary: 200 69 57;
+    --accent: 61 91 58;
+    --ok: 61 91 58;
+  }
+  [data-theme='dark'] {
+    --bg: 10 10 20;
+    --surface: 19 19 30;
+    --edge: 232 232 240;
+    --ink: 232 232 240;
+    --muted: 122 122 140;
+    --primary: 93 214 255;
+    --accent: 255 93 158;
+    --ok: 125 255 170;
+  }
+  html {
+    color-scheme: dark light;
+  }
+  body {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--ink));
+    font-family: theme('fontFamily.sans');
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    image-rendering: pixelated;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+  ::selection {
+    background-color: rgb(var(--primary));
+    color: rgb(var(--bg));
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .pixel-card {
+    background-color: rgb(var(--surface));
+    border: 2px solid rgb(var(--ink));
+    box-shadow: 4px 4px 0 0 rgb(var(--ink));
+    image-rendering: pixelated;
+  }
+  .pixel-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    min-height: 44px;
+    background-color: rgb(var(--surface));
+    color: rgb(var(--ink));
+    border: 2px solid rgb(var(--ink));
+    box-shadow: 3px 3px 0 0 rgb(var(--ink));
+    font-family: theme('fontFamily.bitmap');
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pixel-btn:hover:not(:disabled) {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 0 rgb(var(--ink));
+  }
+  .pixel-btn:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 0 rgb(var(--ink));
+  }
+  .pixel-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .pixel-btn-primary {
+    background-color: rgb(var(--primary));
+    color: rgb(var(--bg));
+  }
+  .pixel-input {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--ink));
+    border: 2px solid rgb(var(--ink));
+    padding: 0.6rem 0.8rem;
+    min-height: 44px;
+    font-family: theme('fontFamily.bitmap');
+    font-size: 1.15rem;
+  }
+  .pixel-input:focus {
+    outline: none;
+    box-shadow: 3px 3px 0 0 rgb(var(--primary));
+  }
+  .label-pixel {
+    font-family: theme('fontFamily.pixel');
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .label-bitmap {
+    font-family: theme('fontFamily.bitmap');
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+}
+
+@layer utilities {
+  .crt-scanlines {
+    position: relative;
+  }
+  .crt-scanlines::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      rgb(var(--ink) / 0.04) 2px,
+      rgb(var(--ink) / 0.04) 3px
+    );
+    z-index: 1;
+  }
+  .text-glow {
+    text-shadow: 0 0 8px rgb(var(--primary) / 0.5);
+  }
+  [data-theme='light'] .text-glow {
+    text-shadow: none;
+  }
+  .blink-cursor::after {
+    content: '▮';
+    margin-left: 0.1em;
+    color: rgb(var(--primary));
+    animation: blink 1.1s steps(2) infinite;
+  }
+  /* 像素流光边框：在元素四角与边上跑像素光点 */
+  .pixel-marquee {
+    position: relative;
+  }
+  .pixel-marquee::before,
+  .pixel-marquee::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    pointer-events: none;
+    border: 2px solid transparent;
+    background:
+      linear-gradient(90deg, rgb(var(--primary)) 50%, transparent 50%) top/16px 2px repeat-x,
+      linear-gradient(90deg, rgb(var(--primary)) 50%, transparent 50%) bottom/16px 2px repeat-x,
+      linear-gradient(0deg, rgb(var(--primary)) 50%, transparent 50%) left/2px 16px repeat-y,
+      linear-gradient(0deg, rgb(var(--primary)) 50%, transparent 50%) right/2px 16px repeat-y;
+    background-color: transparent;
+    animation: pixelMarquee 0.6s steps(8) infinite;
+  }
+  .pixel-marquee::after {
+    background:
+      linear-gradient(90deg, rgb(var(--accent)) 50%, transparent 50%) top/16px 2px repeat-x,
+      linear-gradient(90deg, rgb(var(--accent)) 50%, transparent 50%) bottom/16px 2px repeat-x,
+      linear-gradient(0deg, rgb(var(--accent)) 50%, transparent 50%) left/2px 16px repeat-y,
+      linear-gradient(0deg, rgb(var(--accent)) 50%, transparent 50%) right/2px 16px repeat-y;
+    opacity: 0.5;
+    animation-delay: 0.3s;
+  }
+  .float-soft {
+    animation: floatSoft 3s steps(6) infinite alternate;
+  }
+  /* 高级感：细发丝分隔线 */
+  .hairline {
+    height: 1px;
+    background-image: linear-gradient(
+      to right,
+      rgb(var(--ink) / 0.35) 0,
+      rgb(var(--ink) / 0.35) 4px,
+      transparent 4px,
+      transparent 8px
+    );
+    background-size: 8px 1px;
+  }
+  /* 高级感：报刊式刊号 */
+  .editorial-stamp {
+    font-family: theme('fontFamily.bitmap');
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+  }
+  /* 高级感：胶片噪点底纹 */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: radial-gradient(
+        rgb(var(--ink)) 1px,
+        transparent 1px
+      ),
+      radial-gradient(rgb(var(--ink)) 1px, transparent 1px);
+    background-size: 3px 3px, 5px 5px;
+    background-position: 0 0, 1px 2px;
+  }
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes pixelMarquee {
+  0% { background-position: 0 0, 0 100%, 0 0, 100% 0; }
+  100% { background-position: 16px 0, -16px 100%, 0 -16px, 100% 16px; }
+}
+
+@keyframes floatSoft {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-3px); }
+}

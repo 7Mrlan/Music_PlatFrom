@@ -1,0 +1,26 @@
+{
+  "morning": {
+    "description": "起床到出门",
+    "seeds": []
+  },
+  "commute": {
+    "description": "通勤路上",
+    "seeds": []
+  },
+  "focus": {
+    "description": "深度工作",
+    "seeds": []
+  },
+  "lunch": {
+    "description": "午休轻松",
+    "seeds": []
+  },
+  "evening": {
+    "description": "下班放松",
+    "seeds": []
+  },
+  "wind_down": {
+    "description": "睡前舒缓",
+    "seeds": []
+  }
+}

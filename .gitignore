@@ -1,0 +1,16 @@
+node_modules/
+.env
+data/state.json
+cache/
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# 前端构建产物 (Phase 6 React + Vite)
+web/dist/
+web/node_modules/
+
+# TypeScript 编译产物 (后续 TS 迁移)
+dist/
+*.tsbuildinfo
